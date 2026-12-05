@@ -131,7 +131,9 @@
 
   <!-- Code editor -->
   <section class="card" id="card-code">
-    <h2>Code</h2>
+    <h2>Code
+      <span class="tools"><button id="code-fullscreen" class="small fs-btn" data-fs="code" title="Make the code editor fill the whole screen">⛶ Full screen</button></span>
+    </h2>
     <textarea id="code" spellcheck="false">from microbit import *
 
 while True:
@@ -230,6 +232,7 @@ while True:
     <button id="bk-helper" class="bk-helper-btn">🤖 Helper</button>
     <button id="bk-share" title="Share your blocks with your class">📤 Share</button>
     <span id="bk-status" class="bk-status"></span>
+    <button id="bk-fullscreen" class="fs-btn" data-fs="blocks" title="Make the blocks fill the whole screen">⛶ Full screen</button>
   </div>
   <div class="bk-main">
     <div id="blockly"></div>
@@ -278,5 +281,6 @@ while True:
 <script src="sim-modules.js"></script>
 <script src="sim.js"></script>
 <script src="startlock.js"></script>
+<script src="fullscreen.js"></script>
 </body>
 </html>

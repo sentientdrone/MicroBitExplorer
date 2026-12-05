@@ -936,3 +936,21 @@ html.startlocked body { visibility: hidden; }
 .lgb-kicked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, #d1242f 8%, var(--card)); font-size: 14px; }
 .lgb-kicked span { display: inline-flex; align-items: center; gap: 4px; }
 .lg-kicked { text-align: center; } .lg-kicked-ico { font-size: 64px; }
+
+/* ---- full screen for the coding parts (fullscreen.js) ---- */
+.fs-btn.fs-active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+body.fs-on > header, body.fs-on > .banner { display: none !important; }
+/* Blocks: the editor is the whole screen */
+body.fs-blocks.blocks-mode > #view-blocks { flex: 1 1 0; }
+/* Python: the code editor and the console fill the screen side by side (stacked on phones) */
+body.fs-code { height: 100vh; height: 100dvh; overflow: hidden; }
+body.fs-code > #view-manager { max-width: none; height: 100%; box-sizing: border-box; padding: 10px; gap: 10px;
+  grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0, 1fr); }
+body.fs-code > #view-manager > .card { display: none; }
+body.fs-code > #view-manager > #card-code, body.fs-code > #view-manager > #card-console { display: flex; flex-direction: column; min-height: 0; grid-column: auto; }
+body.fs-code > #view-manager > #card-code { order: -1; }
+body.fs-code #card-code textarea#code { flex: 1; height: auto; min-height: 0; resize: none; font-size: 15px; }
+body.fs-code #card-console #term { flex: 1; min-height: 0; max-height: none; height: auto; }
+@media (max-width: 800px) {
+  body.fs-code > #view-manager { grid-template-columns: 1fr; grid-template-rows: minmax(0, 2fr) minmax(0, 1fr); }
+}
